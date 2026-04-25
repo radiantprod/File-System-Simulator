@@ -1,0 +1,25 @@
+CXX = g++
+CXXFLAGS = -std=c++20 -Wall -Wextra -g
+
+EXE = exe
+
+OBJS = main.o FileSystem.o
+
+all: stupidos exe
+
+stupidos: $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o stupidos
+
+exe: $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o exe
+
+main.o: main.cpp FileSystem.h LinkedList.hpp Queue.hpp
+	$(CXX) $(CXXFLAGS) -c main.cpp
+
+FileSystem.o: FileSystem.cpp FileSystem.h LinkedList.hpp Queue.hpp
+	$(CXX) $(CXXFLAGS) -c FileSystem.cpp
+
+clean:
+	rm -f stupidos exe
+
+remake: clean all
